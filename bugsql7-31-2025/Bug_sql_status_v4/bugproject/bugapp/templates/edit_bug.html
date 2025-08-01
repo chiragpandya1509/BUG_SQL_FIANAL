@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Edit Bug</h2>
+<form method="post" class="space-y-4" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Project -->
+    <div>
+        <label class="block font-medium">Project:</label>
+        <select name="project_id" class="w-full border rounded px-3 py-2">
+            {% for p in projects %}
+                <option value="{{ p.0 }}" {% if p.0 == bug.6 %}selected{% endif %}>{{ p.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Assign to Department -->
+    <div>
+        <label class="block font-medium">Assign to Department:</label>
+        <select name="assigned_department" class="w-full border rounded px-3 py-2">
+            {% for dept in departments %}
+                <option value="{{ dept.0 }}" {% if dept.0 == bug.7 %}selected{% endif %}>{{ dept.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Title -->
+    <div>
+        <label class="block font-medium">Title:</label>
+        <input type="text" name="title" value="{{ bug.1 }}" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Description -->
+    <div>
+        <label class="block font-medium">Description:</label>
+        <textarea name="description" class="w-full border rounded px-3 py-2">{{ bug.2 }}</textarea>
+    </div>
+
+    <!-- Severity -->
+    <div>
+        <label class="block font-medium">Severity:</label>
+        <select name="severity" class="w-full border rounded px-3 py-2">
+            {% for choice in severity_choices %}
+                <option value="{{ choice.0 }}" {% if bug.4 == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Status -->
+    <div>
+        <label class="block font-medium">Status:</label>
+        <select name="status" class="w-full border rounded px-3 py-2">
+            {% for choice in status_choices %}
+                <option value="{{ choice.0 }}" {% if bug.5 == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Assign to -->
+    <div>
+        <label class="block font-medium">Assign to:</label>
+        <select name="assigned_to" class="w-full border rounded px-3 py-2">
+            {% for user in users %}
+                <option value="{{ user.0 }}" {% if user.0 == bug.8 %}selected{% endif %}>{{ user.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Dev Status -->
+    <div>
+        <label class="block font-medium">Dev Status:</label>
+        <select name="dev_status" class="w-full border rounded px-3 py-2">
+            {% for s in dev_statuses %}
+                <option value="{{ s.0 }}" {% if s.0 == bug.16 %}selected{% endif %}>{{ s.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- QA Status -->
+    <div>
+        <label class="block font-medium">QA Status:</label>
+        <select name="qa_status" class="w-full border rounded px-3 py-2">
+            {% for s in qa_statuses %}
+                <option value="{{ s.0 }}" {% if s.0 == bug.17 %}selected{% endif %}>{{ s.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Module -->
+    <div>
+        <label class="block font-medium">Module:</label>
+        <input type="text" name="module" value="{{ bug.12 }}" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Submodule -->
+    <div>
+        <label class="block font-medium">Submodule:</label>
+        <input type="text" name="submodule" value="{{ bug.13 }}" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Attachment -->
+    <div>
+        <label class="block font-medium">Attachment:</label>
+        <input type="file" name="attachment" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Update Bug</button>
+</form>
+{% endblock %}

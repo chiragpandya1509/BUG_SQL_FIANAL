@@ -1,0 +1,26 @@
+<!-- position_list.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Position List</h2>
+<table class="min-w-full bg-white border rounded shadow">
+    <thead class="bg-gray-200 text-left">
+        <tr>
+            <th class="py-2 px-4 border-b">ID</th>
+            <th class="py-2 px-4 border-b">Position</th>
+            <th class="py-2 px-4 border-b">Department</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for pos in positions %}
+        <tr class="hover:bg-gray-50">
+            <td class="py-2 px-4 border-b">{{ pos.0 }}</td>
+            <td class="py-2 px-4 border-b">{{ pos.1 }}</td>
+            <td class="py-2 px-4 border-b">{{ pos.2 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="mt-4">
+    <a href="{% url 'add_position' %}" class="text-blue-600 hover:underline">+ Add Position</a>
+</div>
+{% endblock %}

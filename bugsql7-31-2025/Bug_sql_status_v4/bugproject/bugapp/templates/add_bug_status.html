@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Add Bug Status</h2>
+
+<form method="post" class="space-y-4">
+    {% csrf_token %}
+
+    <!-- Status Name -->
+    <div>
+        <label for="name" class="block font-medium">Status Name:</label>
+        <input type="text" name="name" id="name" class="w-full border rounded px-3 py-2" required>
+    </div>
+
+    <!-- Category -->
+    <div>
+        <label for="category" class="block font-medium">Category:</label>
+        <select name="category" id="category" class="w-full border rounded px-3 py-2" required>
+            <option value="">-- Select Category --</option>
+            <option value="dev">Developer Status</option>
+            <option value="qa">QA Status</option>
+            <option value="general">General Status</option>
+        </select>
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
+        Add Status
+    </button>
+</form>
+
+{% endblock %}

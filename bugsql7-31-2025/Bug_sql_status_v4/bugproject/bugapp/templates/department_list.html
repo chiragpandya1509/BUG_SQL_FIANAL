@@ -1,0 +1,24 @@
+<!-- department_list.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Department List</h2>
+<table class="min-w-full bg-white border rounded shadow">
+    <thead class="bg-gray-200 text-left">
+        <tr>
+            <th class="py-2 px-4 border-b">ID</th>
+            <th class="py-2 px-4 border-b">Name</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for dept in departments %}
+        <tr class="hover:bg-gray-50">
+            <td class="py-2 px-4 border-b">{{ dept.0 }}</td>
+            <td class="py-2 px-4 border-b">{{ dept.1 }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<div class="mt-4">
+    <a href="{% url 'add_department' %}" class="text-blue-600 hover:underline">+ Add Department</a>
+</div>
+{% endblock %}

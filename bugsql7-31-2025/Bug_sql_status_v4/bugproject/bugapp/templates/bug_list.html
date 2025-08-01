@@ -1,0 +1,77 @@
+<!-- bug_list.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Bug List</h2>
+
+<div class="mb-4">
+    <strong class="block mb-2">Filter by Project:</strong>
+    <div class="flex flex-wrap gap-2">
+        {% for p in projects %}
+            <a href="?project={{ p.0 }}">
+                <button class="px-3 py-1 border rounded {% if selected_project == p.0|stringformat:'s' %}bg-gray-300 text-gray-500{% else %}bg-blue-600 text-white hover:bg-blue-700{% endif %}">
+                    {{ p.1 }}
+                </button>
+            </a>
+        {% endfor %}
+    </div>
+</div>
+
+<hr class="my-4">
+
+{% if bugs %}
+<div class="overflow-x-auto">
+    <table class="min-w-full bg-white border rounded shadow">
+        <thead class="bg-gray-200 text-left">
+            <tr>
+                <th class="py-2 px-3 border-b">ID</th>
+                <th class="py-2 px-3 border-b">Title</th>
+                <th class="py-2 px-3 border-b">Severity</th>
+                <th class="py-2 px-3 border-b">Status</th>
+                <th class="py-2 px-3 border-b">Reported By</th>
+                <th class="py-2 px-3 border-b">Assigned To</th>
+                <th class="py-2 px-3 border-b">Department</th>
+                <th class="py-2 px-3 border-b">Project</th>
+                <th class="py-2 px-3 border-b">Dev Status</th>
+                <th class="py-2 px-3 border-b">QA Status</th>
+                <th class="py-2 px-3 border-b">Module</th>
+                <th class="py-2 px-3 border-b">Submodule</th>
+                <th class="py-2 px-3 border-b">Created At</th>
+                <th class="py-2 px-3 border-b">Updated At</th>
+                <th class="py-2 px-3 border-b">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for bug in bugs %}
+            <tr class="hover:bg-gray-100">
+                <td class="py-2 px-3 border-b">{{ bug.0 }}</td>
+                <td class="py-2 px-3 border-b">
+                    <a href="{% url 'bug_detail' bug.0 %}" class="text-blue-600 hover:underline">
+                        {{ bug.1 }}
+                    </a>
+                </td>
+                <td class="py-2 px-3 border-b">{{ bug.2 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.3 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.4 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.5 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.6 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.7 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.8 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.9 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.10 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.11 }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.12|date:"Y-m-d H:i" }}</td>
+                <td class="py-2 px-3 border-b">{{ bug.13|date:"Y-m-d H:i" }}</td>
+                <td class="py-2 px-3 border-b">
+                    <a href="{% url 'edit_bug' bug.0 %}" class="text-blue-600 hover:underline">Edit</a> |
+                    <a href="{% url 'delete_bug' bug.0 %}" class="text-red-600 hover:underline">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="text-gray-600">No bugs available for this project.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Role List</h2>
+{% if roles %}
+    <table class="w-full border-collapse border">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="border p-2">Name</th>
+                <th class="border p-2">Level</th>
+                <th class="border p-2">Parent Role</th>
+                <th class="border p-2">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for role in roles %}
+                <tr>
+                    <td class="border p-2">{{ role.1 }}</td>
+                    <td class="border p-2">{{ role.2 }}</td>
+                    <td class="border p-2">{{ role.3|default:"None" }}</td>
+                    <td class="border p-2">
+                        <a href="{% url 'edit_role' role.0 %}" class="text-blue-600 hover:underline">Edit</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No roles found.</p>
+{% endif %}
+<a href="{% url 'add_role' %}" class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Add Role</a>
+{% endblock %}

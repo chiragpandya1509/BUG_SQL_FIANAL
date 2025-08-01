@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bug Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+    <header class="bg-blue-900 text-white p-4">
+        <div class="container mx-auto">
+            <h1 class="text-2xl font-bold">🐞 Bug Tracker</h1>
+            {% if user.is_authenticated %}
+              <p class="text-sm">Welcome, <span class="font-semibold">{{ user.get_full_name|default:user.username }}</span>!</p>
+            {% endif %}
+        </div>
+    </header>
+
+    <nav class="bg-blue-100 py-3 shadow">
+        <div class="container mx-auto flex flex-wrap gap-4 px-4 text-sm">
+            <a href="{% url 'bug_list' %}" class="text-blue-800 hover:underline">Bug List</a>
+            <a href="{% url 'add_bug' %}" class="text-blue-800 hover:underline">Add Bug</a>
+            <a href="{% url 'logout' %}" class="text-blue-800 hover:underline">Logout</a>
+            <a href="{% url 'department_list' %}" class="text-blue-800 hover:underline">Department List</a>
+            <a href="{% url 'add_department' %}" class="text-blue-800 hover:underline">Add Department</a>
+            <a href="{% url 'position_list' %}" class="text-blue-800 hover:underline">Position List</a>
+            <a href="{% url 'add_position' %}" class="text-blue-800 hover:underline">Add Position</a>
+            <a href="{% url 'project_list' %}" class="text-blue-800 hover:underline">Project List</a>
+            <a href="{% url 'add_project' %}" class="text-blue-800 hover:underline">Add Project</a>
+            <a href="{% url 'assign_user_to_project' %}" class="text-blue-800 hover:underline">Assign User to Project</a>
+            <a href="{% url 'create_user' %}" class="text-blue-800 hover:underline">Add User</a>
+            <a href="{% url 'user_list' %}" class="text-blue-800 hover:underline">User List</a>
+            <a href="{% url 'add_bug_status' %}" class="text-blue-800 hover:underline">Add Bug Status</a>
+            <a href="{% url 'status_list' %}" class="text-blue-800 hover:underline">Bug Status List</a>
+            <a href="{% url 'add_role' %}" class="text-blue-800 hover:underline">Add Role</a>
+            <a href="{% url 'role_list' %}" class="text-blue-800 hover:underline">Role List</a>
+        </div>
+    </nav>
+
+    <main class="container mx-auto mt-6 px-4">
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="bg-green-100 text-green-800 p-2 rounded border border-green-200 mb-2">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <div class="bg-white p-6 rounded shadow">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="mt-10 text-center text-sm text-gray-500 py-4">
+        &copy; {{ now|date:"Y" }} Bug Tracker. All rights reserved.
+    </footer>
+
+</body>
+</html>

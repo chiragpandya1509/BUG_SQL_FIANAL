@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Add Bug</h2>
+<form method="post" class="space-y-4" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <!-- Project -->
+    <div>
+        <label class="block font-medium">Project:</label>
+        <select name="project_id" class="w-full border rounded px-3 py-2">
+            {% for p in projects %}
+                <option value="{{ p.0 }}">{{ p.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Assign to Department -->
+    <div>
+        <label class="block font-medium">Assign to Department:</label>
+        <select name="assigned_department" class="w-full border rounded px-3 py-2">
+            {% for dept in departments %}
+                <option value="{{ dept.0 }}">{{ dept.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- Title -->
+    <div>
+        <label class="block font-medium">Title:</label>
+        <input type="text" name="title" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Description -->
+    <div>
+        <label class="block font-medium">Description:</label>
+        <textarea name="description" class="w-full border rounded px-3 py-2"></textarea>
+    </div>
+
+    <!-- Severity -->
+    <div>
+        <label class="block font-medium">Severity:</label>
+        <select name="severity" class="w-full border rounded px-3 py-2">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Critical">Critical</option>
+        </select>
+    </div>
+
+    <!-- Assign to -->
+    <div>
+        <label class="block font-medium">Assign to:</label>
+        <select name="assigned_to" class="w-full border rounded px-3 py-2">
+            {% for user in users %}
+                <option value="{{ user.0 }}">{{ user.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <!-- General Status -->
+    <div>
+        <label class="block font-medium">General Status:</label>
+        <select name="general_status" class="w-full border rounded px-3 py-2">
+            <option value="">Select General Status</option>
+            {% for status in general_statuses %}
+
+                <option value="{{ status.0 }}">{{ status.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <!-- Dev Status -->
+    <!-- Dev Status -->
+    <div>
+        <label class="block font-medium">Dev Status:</label>
+        <select name="dev_status" class="w-full border rounded px-3 py-2">
+            <option value="">Select Dev Status</option>
+            {% for s in dev_statuses %}
+                <option value="{{ s.0 }}">{{ s.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <!-- QA Status -->
+    <div>
+        <label class="block font-medium">QA Status:</label>
+        <select name="qa_status" class="w-full border rounded px-3 py-2">
+            <option value="">Select QA Status</option>
+            {% for s in qa_statuses %}
+                <option value="{{ s.0 }}">{{ s.1 }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <!-- Module -->
+    <div>
+        <label class="block font-medium">Module:</label>
+        <input type="text" name="module" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Submodule -->
+    <div>
+        <label class="block font-medium">Submodule:</label>
+        <input type="text" name="submodule" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Attachment -->
+    <div>
+        <label class="block font-medium">Attachment:</label>
+        <input type="file" name="attachment" class="w-full border rounded px-3 py-2">
+    </div>
+
+    <!-- Submit Button -->
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Submit</button>
+</form>
+{% endblock %}

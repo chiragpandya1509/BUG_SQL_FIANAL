@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="text-xl font-bold mb-6">Bug Detail - ID {{ bug.0 }}</h2>
+
+<!-- Status Update Form -->
+<form method="post">
+    {% csrf_token %}
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Left Section: Editable fields, Comments, Attachments -->
+        <div>
+            <div class="mb-4">
+                <label class="block font-semibold">Title:</label>
+                <input type="text" name="title" value="{{ bug.1 }}" class="w-full border rounded px-3 py-2">
+            </div>
+            <div class="mb-4">
+                <label class="block font-semibold">Description:</label>
+                <textarea name="description" class="w-full border rounded px-3 py-2" rows="4">{{ bug.2 }}</textarea>
+            </div>
+            <div class="mb-4">
+                <label class="block font-semibold">Comments:</label>
+                <div class="border rounded p-2 mb-2 bg-gray-50 max-h-48 overflow-y-auto">
+                    {% if comments %}
+                        {% for c in comments %}
+                            <div class="mb-2">
+                                <span class="font-bold">{{ c.3 }}</span>:
+                                <span>{{ c.1 }}</span>
+                                <span class="text-xs text-gray-400 ml-2">{{ c.2|date:"Y-m-d H:i" }}</span>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-gray-400">No comments yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="mb-4">
+                <label class="block font-semibold">Attachments:</label>
+                <div class="border rounded p-2 mb-2 bg-gray-50 max-h-48 overflow-y-auto">
+                    {% if attachments %}
+                        {% for a in attachments %}
+                            <div class="mb-2">
+                                <a href="/media/{{ a.1 }}" target="_blank" class="text-blue-600 hover:underline">{{ a.1|cut:"bug_attachments/" }}</a>
+                                <span class="text-xs text-gray-400 ml-2">Uploaded by {{ a.3 }} on {{ a.2|date:"Y-m-d H:i" }}</span>
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-gray-400">No attachments yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Section: Editable and read-only fields -->
+        <div>
+            <div class="mb-3">
+                <label class="block font-semibold">Severity:</label>
+                <select name="severity" class="w-full border rounded px-2 py-1">
+                    {% for choice in severity_choices %}
+                        <option value="{{ choice.0 }}" {% if bug.4 == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="block font-semibold">Status:</label>
+                <select name="status" class="w-full border rounded px-2 py-1">
+                    {% for choice in status_choices %}
+                        <option value="{{ choice.0 }}" {% if bug.5 == choice.0 %}selected{% endif %}>{{ choice.1 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3"><strong>Reported By:</strong> {{ bug.6 }}</div>
+            <div class="mb-3"><strong>Assigned To:</strong> {{ bug.7 }}</div>
+            <div class="mb-3"><strong>Department:</strong> {{ bug.8 }}</div>
+            <div class="mb-3"><strong>Project:</strong> {{ bug.9 }}</div>
+
+            <!-- Editable Dev Status -->
+            <div class="mb-3">
+                <label class="block font-semibold">Dev Status:</label>
+                <select name="dev_status" class="w-full border rounded px-2 py-1">
+                    {% for s in dev_statuses %}
+                        <option value="{{ s.0 }}" {% if bug.16 == s.0 %}selected{% endif %}>{{ s.1 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Editable QA Status -->
+            <div class="mb-3">
+                <label class="block font-semibold">QA Status:</label>
+                <select name="qa_status" class="w-full border rounded px-2 py-1">
+                    {% for s in qa_statuses %}
+                        <option value="{{ s.0 }}" {% if bug.17 == s.0 %}selected{% endif %}>{{ s.1 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="block font-semibold">Module:</label>
+                <input type="text" name="module" value="{{ bug.12 }}" class="w-full border rounded px-3 py-2">
+            </div>
+            <div class="mb-3">
+                <label class="block font-semibold">Submodule:</label>
+                <input type="text" name="submodule" value="{{ bug.13 }}" class="w-full border rounded px-3 py-2">
+            </div>
+            <div class="mb-3"><strong>Created At:</strong> {{ bug.14|date:"Y-m-d H:i" }}</div>
+            <div class="mb-3"><strong>Updated At:</strong> {{ bug.15|date:"Y-m-d H:i" }}</div>
+        </div>
+    </div>
+
+    <div class="mt-6">
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">Update Bug</button>
+        <a href="{% url 'bug_list' %}" class="ml-4 text-gray-700 hover:underline">Back to List</a>
+    </div>
+</form>
+
+<!-- Separate Comment Form -->
+<form method="post" class="mt-4 flex flex-col gap-2">
+    {% csrf_token %}
+    <textarea name="new_comment" class="border rounded p-2 w-full" rows="2" placeholder="Add a comment..."></textarea>
+    <button type="submit" name="add_comment" class="bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700 w-fit">Add Comment</button>
+</form>
+
+<!-- Timeline Section -->
+<div class="mt-6">
+    <h3 class="text-lg font-bold mb-4">Bug Timeline</h3>
+    <div class="border rounded p-2 bg-gray-50 max-h-48 overflow-y-auto">
+        {% if history %}
+            {% for h in history %}
+                <div class="mb-2">
+                    <span class="font-bold">{{ h.5 }}</span> changed <span class="font-semibold">{{ h.1 }}</span>
+                    from <span class="italic">{{ h.2|default:"(empty)" }}</span> to <span class="italic">{{ h.3|default:"(empty)" }}</span>
+                    <span class="text-xs text-gray-400 ml-2">{{ h.4|date:"Y-m-d H:i" }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="text-gray-400">No changes recorded.</div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}
